@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  --night: #07100d;
+  --stone: #0e1a16;
+  --emerald: #2fbf87;
+  --gold: #d4af5a;
+  --parchment: #eadfc4;
+  --muted: #9fae9f;
+  --gryffindor: #a3262a;
+  --slytherin: #1f7a4d;
+  --ravenclaw: #2a4f9c;
+  --hufflepuff: #d9a621;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 0%, #14291f 0%, var(--night) 60%) fixed var(--night);
+  color: var(--parchment);
+  font: 1.125rem/1.5 'EB Garamond', Georgia, serif;
+}
+
+h1 {
+  font: 600 clamp(1.6rem, 7vw, 2.1rem) / 1.2 Cinzel, Georgia, serif;
+  color: var(--gold);
+  text-shadow: 0 0 18px rgb(212 175 90 / 0.35);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.25rem;
+}
+
+.card {
+  position: relative;
+  width: min(100%, 24rem);
+  display: grid;
+  gap: 1rem;
+  padding: 2.25rem 1.5rem 2rem;
+  text-align: center;
+  background: rgb(14 26 22 / 0.9);
+  border: 1px solid rgb(212 175 90 / 0.45);
+  border-radius: 6px;
+  box-shadow: 0 0 60px rgb(47 191 135 / 0.12), 0 20px 40px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+
+/* Franja con los colores de las cuatro casas */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--gryffindor) 25%,
+    var(--slytherin) 25% 50%,
+    var(--ravenclaw) 50% 75%,
+    var(--hufflepuff) 75%
+  );
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.greeting {
+  font: 600 1.5rem Cinzel, Georgia, serif;
+  color: var(--emerald);
+  overflow-wrap: anywhere;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input,
+button {
+  font: inherit;
+  min-height: 2.9rem;
+  border-radius: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 0 0.75rem;
+  color: var(--parchment);
+  background: var(--night);
+  border: 1px solid #2f473c;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+button {
+  padding: 0 1rem;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 600;
+  color: var(--night);
+  background: var(--gold);
+  border: 0;
+  cursor: pointer;
+  transition: box-shadow 0.25s;
+}
+
+button:hover:not(:disabled) {
+  box-shadow: 0 0 22px rgb(212 175 90 / 0.6);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  color: #ff9d94;
+}
+
+code {
+  color: var(--emerald);
+  overflow-wrap: anywhere;
+}
+
+.magic-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fog {
+  position: absolute;
+  inset: auto -25% -20%;
+  height: 55%;
+  background: radial-gradient(ellipse, rgb(47 191 135 / 0.16), transparent 65%);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.spark {
+  position: absolute;
+  bottom: -10px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffd98a;
+  box-shadow: 0 0 8px 2px rgb(255 190 90 / 0.7);
+  opacity: 0;
+  animation: rise var(--duration) var(--delay) linear infinite;
+}
+
+@keyframes rise {
+  15% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(30px, -100dvh);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog {
+    animation: none;
+  }
+  .spark {
+    display: none;
+  }
+}
