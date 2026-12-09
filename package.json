@@ -6,11 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "data:fetch": "node scripts/fetch-forum.mjs",
+    "data:build": "node scripts/build-seed.mjs",
+    "sheet:read": "node scripts/read-sheet.mjs"
   },
   "dependencies": {
-    "@fontsource/cinzel": "^5.3.1",
-    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

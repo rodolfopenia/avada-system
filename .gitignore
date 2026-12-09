@@ -6,3 +6,6 @@ dist/
 .dev.vars
 .wrangler/
 *.log
+
+# Contenido del foro: se carga en Supabase, no se sube al repositorio público
+data/
